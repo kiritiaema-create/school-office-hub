@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Choose a parent or school staff sign-in for School Office Hub.">
+  <title>Sign in · School Office Hub</title>
+  <style>
+    :root{--ink:#17263d;--muted:#728096;--line:#e7edf5;--blue:#3868d9;--navy:#19365f;--paper:#fff;--canvas:#f5f7fb;--shadow:0 12px 32px rgba(23,38,61,.06)}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #91adf0;outline-offset:2px;border-radius:8px}
+    header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1000px)/2))}.brand{font-weight:750;color:#19355d}.brand small{display:block;color:#7d8da5;font-size:9px;letter-spacing:.14em}.back{font-size:12px;color:#60718a}.back:hover{color:var(--blue)}main{max-width:1000px;margin:44px auto;padding:0 20px}.intro{text-align:center;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);font-weight:750}.intro h1{font-size:30px;letter-spacing:-.04em;margin:7px 0}.intro p{font-size:13px;color:var(--muted);margin:0}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}.choice{display:flex;flex-direction:column;text-align:left;min-height:205px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);cursor:pointer;transition:border-color .15s,transform .15s}.choice:hover{border-color:#9db4ed;transform:translateY(-2px)}.icon{height:42px;width:42px;background:#edf3ff;color:#315fca;border-radius:12px;display:grid;place-items:center;font-size:19px;margin-bottom:17px}.choice h2{font-size:17px;margin:0 0 6px}.choice p{font-size:12px;color:var(--muted);margin:0 0 17px}.choice strong{font-size:12px;color:var(--blue);margin-top:auto}.help{margin:18px auto 0;text-align:center;color:var(--muted);font-size:11px;max-width:600px}
+    .auth{max-width:430px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:var(--shadow)}.auth h2{font-size:17px;margin:0 0 4px}.auth p{font-size:12px;color:var(--muted);margin:0 0 16px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;font-weight:650}.field input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px}.btn{width:100%;padding:11px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.switch{display:block;margin:12px auto 0;border:0;background:none;color:#315fca;font-size:11px;font-weight:650;cursor:pointer}.message{min-height:18px;margin-top:11px;color:#355985;font-size:11px}.message.error{color:#b33342}.hidden{display:none!important}
+    @media(max-width:620px){header{padding:0 15px}.choices{grid-template-columns:1fr}.choice{min-height:170px;padding:18px}main{margin:28px auto;padding:0 15px}.intro h1{font-size:26px}.intro{text-align:left}.help{text-align:left}}
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="./public.html">School Office Hub<small>INTERNATIONAL SCHOOL</small></a><a class="back" href="./public.html">← School website</a></header>
+  <main>
+    <section id="choicePanel">
+      <div class="intro"><div class="eyebrow">Secure school access</div><h1>Choose your sign-in</h1><p>Select the account type provided by the school.</p></div>
+      <div class="choices" aria-label="Choose account type">
+        <button class="choice" type="button" data-role="parent"><span class="icon" aria-hidden="true">♡</span><h2>Parent or guardian</h2><p>View your child’s published results, school notices, and fee progress.</p><strong>Continue as parent →</strong></button>
+        <button class="choice" type="button" data-role="staff"><span class="icon" aria-hidden="true">▤</span><h2>Teacher or school staff</h2><p>Manage assigned assessments, enter marks, and review automatic grades.</p><strong>Continue as staff →</strong></button>
+      </div>
+      <p class="help">Use the email and password from your school account. If you do not have sign-in details, contact the school office.</p>
+    </section>
+    <section id="authPanel" class="auth hidden" aria-labelledby="authTitle">
+      <h2 id="authTitle">Sign in</h2><p id="authDescription">Enter your school account details.</p>
+      <form id="loginForm"><div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><button id="submitBtn" class="btn" type="submit">Sign in</button></form>
+      <div id="authMessage" class="message" role="status" aria-live="polite"></div><button id="changeRole" class="switch" type="button">← Choose a different sign-in</button>
+    </section>
+  </main>
+  <script type="module">
+    import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+    import {SUPABASE_URL,SUPABASE_PUBLIC_KEY,isSupabaseConfigured} from './supabase/config.js';
+    const $=id=>document.getElementById(id);let db=null,selectedRole=null,currentSession=null;
+    function message(text,error=false){$('authMessage').textContent=text;$('authMessage').classList.toggle('error',error)}
+    function setRole(role){selectedRole=role;$('choicePanel').classList.add('hidden');$('authPanel').classList.remove('hidden');$('authTitle').textContent=role==='parent'?'Parent or guardian sign-in':'Teacher or school staff sign-in';$('authDescription').textContent=role==='parent'?'Sign in to see your linked child’s results and fee progress.':'Sign in to open your assigned assessment workspace.';$('email').focus();if(currentSession)routeForSelectedRole(currentSession.user)}
+    async function routeForSelectedRole(user){
+      if(!selectedRole||!db)return;message('Checking your school account…');
+      const {data:profile,error}=await db.from('profiles').select('role').eq('id',user.id).maybeSingle();
+      if(error){message('We could not check this account. Please try again.',true);return}
+      const allowed=selectedRole==='parent'?profile?.role==='guardian':['teacher','office_admin','school_admin'].includes(profile?.role);
+      if(!allowed){const expected=selectedRole==='parent'?'parent or guardian':'teacher or school staff';message(`This account is not set up as ${expected}. Choose the other sign-in option or contact the school office.`,true);return}
+      location.href=selectedRole==='parent'?'./family.html':'./results.html';
+    }
+    document.querySelectorAll('[data-role]').forEach(button=>button.addEventListener('click',()=>setRole(button.dataset.role)));
+    $('changeRole').addEventListener('click',()=>{$('authPanel').classList.add('hidden');$('choicePanel').classList.remove('hidden');selectedRole=null;message('')});
+    if(!isSupabaseConfigured()){$('submitBtn').disabled=true;message('School sign-in is not configured yet. Please contact the school office.',true)}
+    else{db=createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);const {data:{session}}=await db.auth.getSession();currentSession=session;db.auth.onAuthStateChange((_event,session)=>{currentSession=session;if(session&&selectedRole)setTimeout(()=>routeForSelectedRole(session.user),0)});
+      $('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;message('Signing in…');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){message('Sign-in failed. Check your email and password, then try again.',true);return}currentSession=data.session;await routeForSelectedRole(data.user)});
+    }
+  </script>
+</body>
+</html>

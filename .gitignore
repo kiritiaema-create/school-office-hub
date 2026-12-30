@@ -1,0 +1,14 @@
+# ChatGPT-synced reference material is read-only and stays outside the repo.
+/sources/
+/AGENTS.md
+/cloudflare-upload/
+/cloudflare-upload.zip
+/cloudflare-upload-new.zip
+
+# Local builds, dependencies, and secrets.
+/dist/
+/node_modules/
+.env
+.env.*
+!.env.example
+/supabase/.temp/

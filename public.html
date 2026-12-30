@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="The latest school news, activities, and community events from School Office Hub International School.">
+  <title>School Life · School Office Hub</title>
+  <style>
+    :root{--ink:#17263d;--muted:#728096;--line:#e7edf5;--blue:#3868d9;--navy:#19365f;--paper:#fff;--canvas:#f5f7fb;--mint:#dff5ec;--mint-ink:#12614c;--shadow:0 12px 32px rgba(23,38,61,.06)}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #86a8ff;outline-offset:3px;border-radius:5px}
+    .topbar{height:72px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1120px)/2));position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.brand{display:flex;align-items:center;gap:11px;font-weight:750;color:#19355d}.brand-mark{height:38px;width:38px;border-radius:12px;background:#e5efff;color:#183c72;display:grid;place-items:center;font-size:18px;font-weight:800}.brand small{display:block;font-size:9px;letter-spacing:.14em;color:#7d8da5}.nav{display:flex;align-items:center;gap:21px;font-size:12px;color:#60718a}.nav a:hover{color:var(--blue)}.nav .portal-link{background:#eff4ff;color:#2857be;border-radius:9px;padding:9px 12px;font-weight:700}
+    main{max-width:1120px;padding:30px 20px 56px;margin:auto}.hero{background:linear-gradient(115deg,#17345d,#244a7c);color:#fff;border-radius:19px;padding:38px 38px 34px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:52px;top:-134px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 60px rgba(255,255,255,.025)}.eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#bdd4ff;font-weight:750}.hero h1{font-size:clamp(27px,4vw,39px);line-height:1.13;max-width:640px;margin:9px 0 9px;letter-spacing:-.035em}.hero p{max-width:600px;margin:0;color:#d7e3f4;font-size:13px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:21px}.button-link{display:inline-flex;align-items:center;justify-content:center;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700;background:#fff;color:#1c3b68}.button-link.secondary{background:rgba(255,255,255,.11);color:#fff;border:1px solid rgba(255,255,255,.25)}
+    .section{margin:27px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:13px}.section-head h2{font-size:18px;letter-spacing:-.02em;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:0}.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:16px}.glance-card{display:flex;align-items:center;gap:13px;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:15px 17px;box-shadow:var(--shadow)}.glance-icon{width:38px;height:38px;flex:none;border-radius:11px;background:#edf3ff;color:#315fca;display:grid;place-items:center;font-size:17px}.glance-icon.live{background:var(--mint);color:var(--mint-ink)}.glance-card strong{display:block;font-size:20px;line-height:1.15;letter-spacing:-.04em}.glance-card span{font-size:10px;color:var(--muted)}
+    .content-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr);gap:17px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:17px 19px 13px;border-bottom:1px solid #eff2f7}.panel-head h2{font-size:16px;margin:0}.panel-head p{font-size:10px;color:var(--muted);margin:3px 0 0}.news-list,.agenda-list{padding:0 18px}.news-item{padding:15px 1px;border-bottom:1px solid #eff2f7}.news-item:last-child,.agenda-item:last-child{border-bottom:0}.news-meta{display:flex;align-items:center;gap:8px;font-size:9px;color:#728096}.news-tag{font-size:8px;text-transform:uppercase;letter-spacing:.08em;border-radius:20px;background:#eff4ff;color:#315fca;padding:3px 7px;font-weight:750}.news-item h3{font-size:14px;line-height:1.35;margin:7px 0 4px}.news-item p{font-size:11px;color:#66768d;line-height:1.55;margin:0}.agenda-item{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #eff2f7}.date-badge{width:50px;height:54px;border-radius:10px;background:#f2f5fa;text-align:center;display:grid;align-content:center;color:#52647d}.date-badge strong{font-size:18px;line-height:1.05;color:#1f3556}.date-badge span{font-size:8px;letter-spacing:.08em;text-transform:uppercase}.agenda-item.live .date-badge{background:var(--mint);color:var(--mint-ink)}.agenda-title{display:flex;align-items:start;justify-content:space-between;gap:7px}.agenda-title h3{font-size:12px;line-height:1.35;margin:0}.live-pill{flex:none;border-radius:20px;background:var(--mint);color:var(--mint-ink);padding:3px 7px;font-size:8px;font-weight:750}.agenda-meta{font-size:9px;color:#77859a;margin-top:4px}.agenda-desc{font-size:10px;color:#65758c;margin-top:4px}.empty{padding:22px 10px;text-align:center;color:var(--muted);font-size:11px}.empty strong{display:block;color:#354863;font-size:12px;margin-bottom:3px}.notice{background:#eef4ff;border:1px solid #dfe9ff;color:#465b7b;border-radius:12px;padding:15px 17px;font-size:11px;margin-top:17px}.notice a{color:#2556ba;font-weight:700}.site-footer{max-width:1120px;margin:auto;padding:0 20px 30px;color:#8190a4;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:760px){.content-grid{grid-template-columns:1fr}.hero{padding:29px 23px}.hero:after{right:-140px}.glance{gap:8px}.glance-card{padding:12px 10px;gap:8px}.glance-icon{width:32px;height:32px}.glance-card strong{font-size:17px}.glance-card span{font-size:9px}.section-head{align-items:start;flex-direction:column;gap:3px}}
+    @media(max-width:520px){.topbar{height:auto;min-height:64px;padding:10px 15px;gap:8px}.brand{gap:8px;font-size:12px}.brand-mark{width:33px;height:33px}.nav{gap:11px;font-size:10px}.nav .portal-link{padding:8px}.nav .nav-anchor{display:none}main{padding:20px 14px 42px}.glance{grid-template-columns:1fr}.glance-card{padding:12px 14px}.glance-card strong{font-size:18px}.hero h1{font-size:29px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./public.html" aria-label="School Office Hub home"><span class="brand-mark" aria-hidden="true">S</span><span>School Office Hub<small>INTERNATIONAL SCHOOL</small></span></a>
+    <nav class="nav" aria-label="Main navigation"><a class="nav-anchor" href="#updates">Updates</a><a class="nav-anchor" href="#agenda">This week</a><a class="portal-link" href="./login.html">Sign in</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="eyebrow">School life · news · events</div>
+      <h1 id="heroTitle">See what’s happening at our school.</h1>
+      <p>Catch up on school announcements and see what’s coming up in our community. Family results, fee progress, and private notices remain available in the family portal after sign-in.</p>
+      <div class="hero-actions"><a class="button-link" href="#agenda">Explore this week ↓</a><a class="button-link secondary" href="./login.html">Parent and staff sign-in</a></div>
+    </section>
+
+    <section class="glance" aria-label="School activity at a glance">
+      <article class="glance-card"><span class="glance-icon live" aria-hidden="true">◉</span><div><strong id="liveCount">—</strong><span>Happening now</span></div></article>
+      <article class="glance-card"><span class="glance-icon" aria-hidden="true">▦</span><div><strong id="weekCount">—</strong><span>Events in the next 7 days</span></div></article>
+      <article class="glance-card"><span class="glance-icon" aria-hidden="true">▤</span><div><strong id="newsCount">—</strong><span>Recent school updates</span></div></article>
+    </section>
+
+    <div class="content-grid">
+      <section class="section panel" id="updates" aria-labelledby="updatesTitle">
+        <div class="panel-head"><h2 id="updatesTitle">Latest updates</h2><p>News and announcements from the school</p></div>
+        <div id="newsList" class="news-list" aria-live="polite"><div class="empty">Loading school updates…</div></div>
+      </section>
+      <section class="section panel" id="agenda" aria-labelledby="agendaTitle">
+        <div class="panel-head"><h2 id="agendaTitle">Coming up</h2><p>Today and the days ahead</p></div>
+        <div id="agendaList" class="agenda-list" aria-live="polite"><div class="empty">Loading the school agenda…</div></div>
+      </section>
+    </div>
+    <div class="notice">Looking for your child’s results or fee progress? Sign in to the <a href="./family.html">family portal</a> for private family information.</div>
+  </main>
+  <footer class="site-footer"><span>School Office Hub · International School</span><span id="updatedAt">Public school updates</span></footer>
+
+  <script type="module">
+    import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+    import {SUPABASE_URL,SUPABASE_PUBLIC_KEY,isSupabaseConfigured} from './supabase/config.js';
+
+    const $=id=>document.getElementById(id);
+    const localDate=(value,options)=>new Intl.DateTimeFormat(undefined,options).format(new Date(value));
+    const escText=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;n.textContent=text||'';return n};
+    const setCount=(id,value)=>$(id).textContent=String(value);
+
+    function renderNews(items){
+      const list=$('newsList');list.replaceChildren();setCount('newsCount',items.length);
+      if(!items.length){const empty=escText('div','empty');empty.append(escText('strong','', 'No updates posted yet'),escText('span','', 'School news and announcements will appear here.'));list.append(empty);return}
+      items.forEach(item=>{const article=escText('article','news-item');const meta=escText('div','news-meta');meta.append(escText('span','news-tag','Announcement'));const stamp=item.published_at||item.created_at;if(stamp)meta.append(escText('time','',localDate(stamp,{weekday:'short',month:'short',day:'numeric'})));article.append(meta,escText('h3','',item.title),escText('p','',item.summary||'A new update from the school.'));list.append(article)});
+    }
+
+    function dayLabel(date,now){
+      const dayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      const targetStart=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+      const days=Math.round((targetStart-dayStart)/86400000);
+      return days===0?'Today':days===1?'Tomorrow':days<7?localDate(date,{weekday:'short'}):localDate(date,{month:'short'});
+    }
+
+    function renderAgenda(items,now){
+      const list=$('agendaList');list.replaceChildren();
+      const weekEnd=new Date(now.getTime()+7*86400000);
+      const withinWeek=items.filter(x=>new Date(x.starts_at)<=weekEnd);
+      const live=items.filter(x=>x.ends_at&&new Date(x.starts_at)<=now&&new Date(x.ends_at)>=now);
+      setCount('liveCount',live.length);setCount('weekCount',withinWeek.length);
+      if(!items.length){const empty=escText('div','empty');empty.append(escText('strong','', 'Nothing scheduled just yet'),escText('span','', 'Check back soon for upcoming school activities.'));list.append(empty);return}
+      items.slice(0,8).forEach(item=>{
+        const start=new Date(item.starts_at);const isLive=item.ends_at&&start<=now&&new Date(item.ends_at)>=now;
+        const article=escText('article',`agenda-item${isLive?' live':''}`);
+        const dateBadge=escText('div','date-badge');dateBadge.append(escText('span','',dayLabel(start,now)),escText('strong','',localDate(start,{day:'numeric'})));
+        const details=escText('div','agenda-details');const title=escText('div','agenda-title');title.append(escText('h3','',item.title));if(isLive)title.append(escText('span','live-pill','Happening now'));
+        const timeRange=item.ends_at?`${localDate(start,{hour:'numeric',minute:'2-digit'})}–${localDate(item.ends_at,{hour:'numeric',minute:'2-digit'})}`:localDate(start,{hour:'numeric',minute:'2-digit'});
+        const meta=[localDate(start,{month:'short',day:'numeric'}),timeRange,item.location].filter(Boolean).join(' · ');
+        details.append(title,escText('div','agenda-meta',meta));if(item.description)details.append(escText('div','agenda-desc',item.description));article.append(dateBadge,details);list.append(article);
+      });
+    }
+
+    async function load(){
+      if(!isSupabaseConfigured()){
+        $('newsList').replaceChildren(escText('div','empty','School updates are being prepared.'));
+        $('agendaList').replaceChildren(escText('div','empty','The school agenda is being prepared.'));
+        setCount('liveCount',0);setCount('weekCount',0);setCount('newsCount',0);return;
+      }
+      const db=createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);const now=new Date();const nowIso=now.toISOString();
+      const [news,events]=await Promise.all([
+        db.from('school_news').select('title,summary,published_at,created_at').eq('published',true).eq('public',true).order('published_at',{ascending:false,nullsFirst:false}).limit(6),
+        db.from('school_activities').select('title,description,starts_at,ends_at,location,created_at').eq('published',true).eq('public',true).or(`starts_at.gte.${nowIso},ends_at.gte.${nowIso}`).order('starts_at',{ascending:true}).limit(12)
+      ]);
+      if(news.error){$('newsList').replaceChildren(escText('div','empty','School updates are temporarily unavailable.'));setCount('newsCount',0)}else renderNews(news.data||[]);
+      if(events.error){$('agendaList').replaceChildren(escText('div','empty','The school agenda is temporarily unavailable.'));setCount('liveCount',0);setCount('weekCount',0)}else renderAgenda(events.data||[],now);
+      const latest=[...(news.data||[]).map(x=>x.published_at||x.created_at),...(events.data||[]).map(x=>x.created_at)].filter(Boolean).sort().at(-1);
+      if(latest)$('updatedAt').textContent=`Latest school content: ${localDate(latest,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}`;
+    }
+    load().catch(()=>{for(const id of ['newsList','agendaList'])$(id).replaceChildren(escText('div','empty','School updates are temporarily unavailable.'));setCount('liveCount',0);setCount('weekCount',0);setCount('newsCount',0)});
+  </script>
+</body>
+</html>

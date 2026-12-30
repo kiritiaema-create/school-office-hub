@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Staff dashboard · School Office Hub</title>
+  <style>
+    :root{--ink:#17263d;--muted:#728096;--line:#e8edf3;--blue:#3868d9;--navy:#19365f;--paper:#fff;--canvas:#f5f7fb;--mint:#e7f7f3;--shadow:0 12px 30px rgba(23,38,61,.06)}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}.hidden{display:none!important}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #94aff1;outline-offset:2px;border-radius:7px}
+    .topbar{min-height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px max(20px,calc((100vw - 1120px)/2));position:sticky;top:0;z-index:3}.brand{display:flex;align-items:center;gap:10px;font-weight:750;color:#19355d}.brand-mark{width:36px;height:36px;border-radius:11px;background:#e5efff;display:grid;place-items:center;color:#183c72}.brand small{display:block;color:#7d8da5;font-size:9px;letter-spacing:.13em}.nav{display:flex;align-items:center;gap:17px;color:#60718a;font-size:12px}.nav a:hover{color:var(--blue)}.nav .public{background:#eff4ff;color:#2857be;border-radius:9px;padding:8px 11px;font-weight:700}
+    main{max-width:1120px;margin:auto;padding:32px 20px 56px}.intro{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:.14em;font-weight:750;text-transform:uppercase}.intro h1{font-size:28px;letter-spacing:-.035em;margin:5px 0}.intro p{margin:0;color:var(--muted);font-size:13px}.date{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;color:#53647a;font-size:11px;white-space:nowrap}
+    .status{margin:12px 0;padding:11px 13px;border-radius:9px;background:#eef4ff;color:#355985;font-size:12px}.status.error{background:#fff0f1;color:#aa3341}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.stat,.panel,.action{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:15px 17px}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:25px;letter-spacing:-.04em;margin:5px 0 2px}.stat small{font-size:10px;color:#8693a5}.section-title{font-size:16px;letter-spacing:-.02em;margin:28px 0 4px}.section-note{font-size:11px;color:var(--muted);margin:0 0 12px}.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.action{display:flex;flex-direction:column;align-items:flex-start;min-height:165px;padding:18px;transition:transform .15s,border-color .15s}.action:hover{transform:translateY(-2px);border-color:#bacaf0}.action-icon{width:36px;height:36px;border-radius:10px;background:#edf3ff;color:#315fca;display:grid;place-items:center;font-size:17px;margin-bottom:13px}.action h3{font-size:13px;margin:0 0 5px}.action p{font-size:11px;color:var(--muted);margin:0 0 12px}.action span:last-child{font-size:11px;color:var(--blue);font-weight:700;margin-top:auto}.term{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:11px;color:#56677d}.term strong{color:var(--ink)}.auth-wrap{min-height:calc(100vh - 68px);display:grid;place-items:center;padding:25px}.auth{width:min(410px,100%);background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px;box-shadow:var(--shadow)}.auth h1{font-size:21px;margin:0 0 5px}.auth p{font-size:12px;color:var(--muted);margin:0 0 17px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;font-weight:650}.field input{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px}.btn{width:100%;margin-top:8px;border:0;border-radius:8px;padding:11px;background:var(--blue);color:white;font-weight:700;font-size:12px;cursor:pointer}.signout{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px;color:#52637c;font-size:11px;font-weight:700;cursor:pointer}
+    @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.actions{grid-template-columns:1fr 1fr}.topbar{padding:10px 16px}.nav{gap:10px}.nav a:not(.public){display:none}main{padding:24px 15px 42px}}
+    @media(max-width:500px){.intro{display:block}.date{display:inline-block;margin-top:13px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.actions{grid-template-columns:1fr}.action{min-height:140px}.term{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">S</span><span>School Office Hub<small>STAFF WORKSPACE</small></span></a>
+    <nav class="nav" aria-label="Staff navigation"><a href="./results.html">Assessments</a><a href="./content.html">News & activities</a><a href="./admin-setup.html" id="setupLink" class="hidden">School setup</a><a href="./public.html" class="public">Public website</a><button id="signOut" class="signout hidden">Sign out</button></nav>
+  </header>
+  <section class="auth-wrap" id="authPanel"><form class="auth" id="loginForm"><h1>Staff sign in</h1><p>Use your school staff account to manage assessments and school updates.</p><div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" type="submit">Sign in</button><div id="authMessage" class="status" role="status"></div></form></section>
+  <main id="workspace" class="hidden">
+    <section class="intro"><div><div class="eyebrow">STAFF WORKSPACE</div><h1 id="greeting">Welcome</h1><p>Use the shortcuts below to manage this week’s school work.</p></div><time class="date" id="today"></time></section>
+    <div id="dataMessage" class="status hidden" role="status"></div>
+    <section class="stats" aria-label="Live school records">
+      <article class="stat"><span>Active students you can access</span><strong id="studentCount">—</strong><small>From the student register</small></article>
+      <article class="stat"><span>Classes you can access</span><strong id="classCount">—</strong><small>Based on your staff access</small></article>
+      <article class="stat"><span>Published assessments</span><strong id="assessmentCount">—</strong><small>Visible to linked families</small></article>
+      <article class="stat"><span>Public school updates</span><strong id="updateCount">—</strong><small>News and activities on the website</small></article>
+    </section>
+    <h2 class="section-title">Your main workflows</h2><p class="section-note">Choose a task to open its workspace. Dashboard counts are live database records.</p>
+    <section class="actions" aria-label="Staff workflows">
+      <a class="action" href="./results.html"><span class="action-icon" aria-hidden="true">▤</span><h3>Assessments and results</h3><p>Create weekly assessments, enter marks, review automatic grades, and publish results for families.</p><span>Open results workspace →</span></a>
+      <a class="action" href="./content.html"><span class="action-icon" aria-hidden="true">✉</span><h3>School news and activities</h3><p>Draft announcements and add activities to the public school page.</p><span>Manage school content →</span></a>
+      <a class="action" id="studentEntryCard" href="./admin-setup.html#students"><span class="action-icon" aria-hidden="true">＋</span><h3>Add or import students</h3><p>Enter one student or upload a CSV register with admission numbers, names, year groups, and classes.</p><span>Open student register →</span></a>
+      <a class="action" id="setupCard" href="./admin-setup.html"><span class="action-icon" aria-hidden="true">⚙</span><h3>School records and access</h3><p>Manage terms, classes, subjects, students, staff roles, family links, and teacher assignments.</p><span>Open school setup →</span></a>
+      <a class="action" data-office-only href="./office-workflows.html#admissions"><span class="action-icon" aria-hidden="true">✎</span><h3>Admissions</h3><p>Capture applications and guardian contact details.</p><span>Open admissions →</span></a>
+      <a class="action" data-staff-only href="./office-workflows.html#attendance"><span class="action-icon" aria-hidden="true">✓</span><h3>Attendance</h3><p>Mark present, absent, late, or excused for your class.</p><span>Open attendance →</span></a>
+      <a class="action" data-office-only href="./office-workflows.html#fees"><span class="action-icon" aria-hidden="true">¤</span><h3>Fees and payments</h3><p>Set fee items, create invoices, and record payments.</p><span>Open finance →</span></a>
+      <a class="action" data-office-only href="./office-workflows.html#visitors"><span class="action-icon" aria-hidden="true">♙</span><h3>Visitor log</h3><p>Record guests and check them out when they leave.</p><span>Open visitor log →</span></a>
+      <a class="action" data-staff-only href="./office-workflows.html#requests"><span class="action-icon" aria-hidden="true">☷</span><h3>Office requests</h3><p>Send and follow up on everyday school office tasks.</p><span>Open requests →</span></a>
+      <a class="action" data-staff-only href="./office-workflows.html#facilities"><span class="action-icon" aria-hidden="true">⌂</span><h3>Facilities</h3><p>Report a repair or maintenance issue and its priority.</p><span>Open facilities →</span></a>
+      <a class="action" data-staff-only href="./staff-workflows.html"><span class="action-icon" aria-hidden="true">◷</span><h3>Staff duties and daily attendance</h3><p>Check in/out, follow duties, and submit your weekly class review.</p><span>Open staff work →</span></a>
+      <a class="action" href="./family.html"><span class="action-icon" aria-hidden="true">♡</span><h3>Family portal</h3><p>Parents sign in to view published results, notices, and fee progress.</p><span>Open family portal →</span></a>
+      <a class="action" href="./public.html"><span class="action-icon" aria-hidden="true">◎</span><h3>Public school website</h3><p>View published school news, activities, and information.</p><span>Preview website →</span></a>
+    </section>
+    <div class="term"><span>Current academic term</span><strong id="currentTerm">Loading…</strong></div>
+  </main>
+  <script type="module">
+    import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+    import {SUPABASE_URL,SUPABASE_PUBLIC_KEY,isSupabaseConfigured} from './supabase/config.js';
+    const $=id=>document.getElementById(id),authPanel=$('authPanel'),workspace=$('workspace');let db=null;
+    $('today').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());
+    function status(id,text,error=false){$(id).textContent=text;$(id).classList.toggle('error',error);$(id).classList.remove('hidden')}
+    async function loadOverview(){
+      const now=new Date().toISOString();
+      const [students,classes,assessments,news,activities,term]=await Promise.all([
+        db.from('students').select('id',{count:'exact',head:true}).eq('status','active'),
+        db.from('classes').select('id',{count:'exact',head:true}),
+        db.from('assessments').select('id',{count:'exact',head:true}).eq('published',true),
+        db.from('school_news').select('id',{count:'exact',head:true}).eq('published',true).eq('public',true),
+        db.from('school_activities').select('id',{count:'exact',head:true}).eq('published',true).eq('public',true).gte('starts_at',now),
+        db.from('academic_terms').select('label,academic_year').eq('is_current',true).maybeSingle()
+      ]);
+      const labels=[['studentCount',students],['classCount',classes],['assessmentCount',assessments]];
+      labels.forEach(([id,q])=>{if(q.error){$(id).textContent='—';status('dataMessage','Some totals are unavailable for your account. You can still open your assigned workspaces.')}else $(id).textContent=String(q.count??0)});
+      if(news.error||activities.error){$('updateCount').textContent='—';status('dataMessage','Some totals are unavailable for your account. You can still open your assigned workspaces.')}else $('updateCount').textContent=String((news.count||0)+(activities.count||0));
+      $('currentTerm').textContent=term.error?'Not available':term.data?`${term.data.label} · ${term.data.academic_year}`:'No current term selected';
+    }
+    async function enter(user){
+      const {data:profile,error}=await db.from('profiles').select('full_name,role').eq('id',user.id).maybeSingle();
+      if(error)throw error;if(!profile||!['school_admin','office_admin','teacher'].includes(profile.role))throw new Error('This account is not set up for staff access. Please contact the school administrator.');
+      authPanel.classList.add('hidden');workspace.classList.remove('hidden');$('signOut').classList.remove('hidden');$('greeting').textContent=`Welcome${profile.full_name?' '+profile.full_name:''}`;
+      if(profile.role==='school_admin'){$('setupLink').classList.remove('hidden');$('studentEntryCard').classList.remove('hidden')}
+      else if(['office_admin','teacher'].includes(profile.role)){$('setupLink').classList.remove('hidden');$('setupCard').classList.add('hidden');$('studentEntryCard').classList.remove('hidden')}
+      else{$('setupCard').classList.add('hidden');$('studentEntryCard').classList.add('hidden')}
+      document.querySelectorAll('[data-office-only]').forEach(card=>card.classList.toggle('hidden',!['school_admin','office_admin'].includes(profile.role)));
+      document.querySelectorAll('[data-staff-only]').forEach(card=>card.classList.toggle('hidden',!['school_admin','office_admin','teacher'].includes(profile.role)));
+      await loadOverview();
+    }
+    if(!isSupabaseConfigured()){status('authMessage','School sign-in is not configured yet. Please contact the school administrator.',true);$('loginForm').querySelector('button').disabled=true}
+    else{
+      db=createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);const {data:{session}}=await db.auth.getSession();if(session)enter(session.user).catch(e=>status('authMessage',e.message,true));
+      db.auth.onAuthStateChange((_event,session)=>{if(session)setTimeout(()=>enter(session.user).catch(e=>status('authMessage',e.message,true)),0);else{workspace.classList.add('hidden');authPanel.classList.remove('hidden');$('signOut').classList.add('hidden')}});
+      $('loginForm').addEventListener('submit',async e=>{e.preventDefault();status('authMessage','Signing in…');const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)status('authMessage',error.message,true)});
+    }
+    $('signOut').addEventListener('click',async()=>{if(db)await db.auth.signOut()});
+  </script>
+</body>
+</html>
